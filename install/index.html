@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;none&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta name="referrer" content="no-referrer">
+<title>설치하기 · Oopsy5</title>
+<meta name="description" content="Oopsy5 브라우저 확장(Chrome·Edge)과 Claude Code·Codex용 npm 패키지 설치 방법">
+<link rel="canonical" href="https://oopsy5.github.io/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oopsy5">
+<meta property="og:title" content="설치하기 · Oopsy5">
+<meta property="og:description" content="Oopsy5 브라우저 확장(Chrome·Edge)과 Claude Code·Codex용 npm 패키지 설치 방법">
+<meta property="og:url" content="https://oopsy5.github.io/install/">
+<meta property="og:image" content="https://oopsy5.github.io/static/mascot-640.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/png" href="/static/mascot-192.png">
+<link rel="stylesheet" href="/static/fonts/pretendard.css">
+<link rel="stylesheet" href="/static/style.css?v=07c2265b0db6">
+<script src="/static/site.js?v=714f64f9d6c9"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Oopsy5 처음으로">
+      <img class="brand-mascot" src="/static/mascot-192.png" alt="" width="36" height="36">
+      <span class="brand-name">Oopsy5</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/" >소개</a>
+      <a href="/guide/" >사용 안내</a>
+      <a href="/privacy/" >개인정보 처리방침</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-menu" data-theme-menu hidden>
+  <button type="button" class="icon-btn" data-theme-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="theme-options" aria-label="화면 테마" data-tooltip="화면 테마">
+    <span class="theme-icon theme-icon-system"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="translate(-180,0)"><g><path d="M202 4.76959H182V16.5063H202V4.76959Z" stroke="currentColor" stroke-miterlimit="10"/><path d="M187.854 19.2304H196.153" stroke="currentColor" stroke-miterlimit="10"/><path d="M192.007 19.2304V16.5063" stroke="currentColor" stroke-miterlimit="10"/><path d="M188.071 11.3032C188.439 11.3032 188.737 11.0054 188.737 10.638C188.737 10.2706 188.439 9.97272 188.071 9.97272C187.704 9.97272 187.406 10.2706 187.406 10.638C187.406 11.0054 187.704 11.3032 188.071 11.3032Z" fill="currentColor"/><path d="M192.007 11.3032C192.374 11.3032 192.672 11.0054 192.672 10.638C192.672 10.2706 192.374 9.97272 192.007 9.97272C191.64 9.97272 191.342 10.2706 191.342 10.638C191.342 11.0054 191.64 11.3032 192.007 11.3032Z" fill="currentColor"/><path d="M195.936 11.3032C196.303 11.3032 196.601 11.0054 196.601 10.638C196.601 10.2706 196.303 9.97272 195.936 9.97272C195.568 9.97272 195.27 10.2706 195.27 10.638C195.27 11.0054 195.568 11.3032 195.936 11.3032Z" fill="currentColor"/></g></g></svg></span><span class="theme-icon theme-icon-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 2V5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 19V22" stroke="currentColor" stroke-miterlimit="10"/><path d="M2 12H5" stroke="currentColor" stroke-miterlimit="10"/><path d="M19 12H22" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 4.93L7.05 7.05" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 16.95L19.07 19.07" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 19.07L7.05 16.95" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-miterlimit="10"/></svg></span><span class="theme-icon theme-icon-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5A7 7 0 0 0 20.5 14.2Z" stroke="currentColor" stroke-miterlimit="10"/></svg></span>
+  </button>
+  <div class="theme-options" id="theme-options" role="menu" aria-label="화면 테마" hidden>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="system" aria-label="시스템 설정 따르기" data-tooltip="시스템 설정 따르기"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="translate(-180,0)"><g><path d="M202 4.76959H182V16.5063H202V4.76959Z" stroke="currentColor" stroke-miterlimit="10"/><path d="M187.854 19.2304H196.153" stroke="currentColor" stroke-miterlimit="10"/><path d="M192.007 19.2304V16.5063" stroke="currentColor" stroke-miterlimit="10"/><path d="M188.071 11.3032C188.439 11.3032 188.737 11.0054 188.737 10.638C188.737 10.2706 188.439 9.97272 188.071 9.97272C187.704 9.97272 187.406 10.2706 187.406 10.638C187.406 11.0054 187.704 11.3032 188.071 11.3032Z" fill="currentColor"/><path d="M192.007 11.3032C192.374 11.3032 192.672 11.0054 192.672 10.638C192.672 10.2706 192.374 9.97272 192.007 9.97272C191.64 9.97272 191.342 10.2706 191.342 10.638C191.342 11.0054 191.64 11.3032 192.007 11.3032Z" fill="currentColor"/><path d="M195.936 11.3032C196.303 11.3032 196.601 11.0054 196.601 10.638C196.601 10.2706 196.303 9.97272 195.936 9.97272C195.568 9.97272 195.27 10.2706 195.27 10.638C195.27 11.0054 195.568 11.3032 195.936 11.3032Z" fill="currentColor"/></g></g></svg></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="light" aria-label="밝게" data-tooltip="밝게"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 2V5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 19V22" stroke="currentColor" stroke-miterlimit="10"/><path d="M2 12H5" stroke="currentColor" stroke-miterlimit="10"/><path d="M19 12H22" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 4.93L7.05 7.05" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 16.95L19.07 19.07" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 19.07L7.05 16.95" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-miterlimit="10"/></svg></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="dark" aria-label="어둡게" data-tooltip="어둡게"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5A7 7 0 0 0 20.5 14.2Z" stroke="currentColor" stroke-miterlimit="10"/></svg></button>
+  </div>
+</div>
+      <a class="btn btn-primary btn-sm btn-install" href="/install/" aria-current="page">설치하기</a>
+    </div>
+  </div>
+</header>
+<main class="page-bg">
+<div class="wrap page">
+<span class="eyebrow">설치하기</span>
+<h1>Oopsy5 설치하기</h1>
+<p class="lead">AI 웹 사이트에서 쓰려면 <a href="#browser">브라우저 확장</a>을, Claude Code·Codex에서 쓰려면 <a href="#cli">AI 코딩 도구용 패키지</a>를 설치하세요. 둘 다 써도 돼요. 무료이고 가입이 필요 없어요.</p>
+
+<h2 class="guide-h2 section-anchor" id="browser">브라우저 확장 <span class="muted small">ChatGPT·Claude·Gemini·Meta AI</span></h2>
+<div class="card">
+  <dl class="kv">
+    <dt>브라우저</dt><dd>Chrome 137 이상, Microsoft Edge 137 이상 (PC)</dd>
+    <dt>권한</dt><dd>지원하는 AI 사이트 4곳의 글 읽기·바꾸기, 브라우저 안 저장소(내 단어·이 PC의 통계). 다른 사이트는 읽지 않아요.</dd>
+  </dl>
+  <div class="hero-actions mt-16">
+    <span class="badge badge-neutral">Chrome 웹 스토어 · 준비 중</span>
+    <span class="badge badge-neutral">Edge 부가 기능 · 준비 중</span>
+  </div>
+  <p class="muted small mt-16">스토어 등록을 준비하고 있어요. 등록되면 이 자리에 설치 버튼이 생겨요.</p>
+</div>
+<h3 class="guide-h3">설치한 뒤</h3>
+<ol class="steps">
+  <li>주소창 오른쪽 확장(퍼즐 모양) 단추에서 Oopsy5를 <b>고정</b>하면 찾기 쉬워요.</li>
+  <li>이미 열어 둔 AI 사이트 탭은 <b>새로 고침</b>해야 검사가 시작돼요.</li>
+  <li>Oopsy5 아이콘을 누르면 상태 화면이 열려요. 열린 탭의 보호 상태를 보고, 내 단어를 넣을 수 있어요.</li>
+</ol>
+
+<h2 class="guide-h2 section-anchor" id="cli">AI 코딩 도구 <span class="muted small">Claude Code·Codex</span></h2>
+<div class="card">
+  <dl class="kv">
+    <dt>필요한 것</dt><dd>Node.js 22 이상, Claude Code 또는 Codex CLI (Windows·macOS·Linux)</dd>
+    <dt>하는 일</dt><dd>프롬프트를 보낼 때 먼저 검사하는 훅(hook)을 등록해요. 막히면 보내지 않고 가린 글을 보여 줘요.</dd>
+  </dl>
+</div>
+<p class="note mt-16">npm 공개를 준비하고 있어요. 공개되면 아래 명령으로 설치할 수 있어요.</p>
+<h3 class="guide-h3">1. 설치</h3>
+<div class="command-box"><pre class="command" id="cmd-npm-install">npm install -g oopsy5</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-npm-install" hidden>복사</button></div>
+<h3 class="guide-h3">2. 훅 등록</h3>
+<p class="muted small">쓰는 도구에 맞게 실행하세요. 둘 다 써도 돼요.</p>
+<div class="command-box"><pre class="command" id="cmd-install-claude">oopsy5 install claude-code</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-install-claude" hidden>복사</button></div>
+<div class="command-box"><pre class="command" id="cmd-install-codex">oopsy5 install codex</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-install-codex" hidden>복사</button></div>
+<p class="muted small mt-16"><b>Codex</b>는 승인한 훅만 실행해요. 터미널에서 <code>codex</code>를 실행하면 "Hooks need review" 화면이 떠요 → Review hooks → UserPromptSubmit → "Oopsy5 민감정보 검사"를 골라 <kbd>t</kbd>(trust)를 누르세요. VS Code 확장에는 이 화면이 없으니 터미널에서 한 번 해 주세요.</p>
+<h3 class="guide-h3">3. 점검</h3>
+<div class="command-box"><pre class="command" id="cmd-doctor">oopsy5 doctor</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-doctor" hidden>복사</button></div>
+<p class="muted small mt-16">모든 줄이 ✓이면 준비 끝이에요. <code>npx oopsy5 install</code>로는 등록하지 않아요 (npx의 임시 폴더는 곧 지워질 수 있어요).</p>
+
+<h2 class="guide-h2 section-anchor" id="update">새 버전으로 바꾸기</h2>
+<ul class="steps">
+  <li><b>브라우저 확장</b>: 스토어가 알아서 바꿔 줘요.</li>
+  <li><b>AI 코딩 도구</b>: <code>npm install -g oopsy5</code>를 다시 실행하세요. 등록한 훅은 그대로 써요.</li>
+</ul>
+
+<h2 class="guide-h2 section-anchor" id="remove">지우기</h2>
+<ul class="steps">
+  <li><b>브라우저 확장</b>: 확장 관리 화면(<code>chrome://extensions</code>, <code>edge://extensions</code>)에서 Oopsy5를 삭제하세요. 브라우저에 저장된 내 단어와 통계도 함께 지워져요.</li>
+  <li><b>AI 코딩 도구</b>: 훅을 먼저 해제한 뒤 패키지를 지우세요. 내 단어와 통계는 홈 폴더의 <code>.oopsy5</code> 폴더에 있어요.</li>
+</ul>
+<div class="command-box"><pre class="command" id="cmd-remove">oopsy5 uninstall claude-code
+oopsy5 uninstall codex
+npm uninstall -g oopsy5</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-remove" hidden>복사</button></div>
+<p class="muted small mt-16">사용 방법은 <a href="/guide/">사용 안내</a>에 있어요. 안 되는 것이 있으면 <a href="https://github.com/oopsy5/oopsy5.github.io/issues" rel="noopener">문의</a>에 남겨 주세요.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-text">Oopsy5 — AI 프롬프트 민감정보 검사기 · 버전 0.2.0</span>
+    <span class="footer-note footer-links"><a href="/privacy/">개인정보 처리방침</a><a href="https://github.com/oopsy5/oopsy5.github.io/issues" rel="noopener">문의</a></span>
+  </div>
+</footer>
+</body>
+</html>

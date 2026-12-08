@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;none&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta name="referrer" content="no-referrer">
+<title>사용 안내 · Oopsy5</title>
+<meta name="description" content="Oopsy5 브라우저 확장과 Claude Code·Codex용 훅 사용 방법: 확인창, 내 단어, 그대로 보내기, 상태 화면">
+<link rel="canonical" href="https://oopsy5.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oopsy5">
+<meta property="og:title" content="사용 안내 · Oopsy5">
+<meta property="og:description" content="Oopsy5 브라우저 확장과 Claude Code·Codex용 훅 사용 방법: 확인창, 내 단어, 그대로 보내기, 상태 화면">
+<meta property="og:url" content="https://oopsy5.github.io/guide/">
+<meta property="og:image" content="https://oopsy5.github.io/static/mascot-640.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/png" href="/static/mascot-192.png">
+<link rel="stylesheet" href="/static/fonts/pretendard.css">
+<link rel="stylesheet" href="/static/style.css?v=07c2265b0db6">
+<script src="/static/site.js?v=714f64f9d6c9"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Oopsy5 처음으로">
+      <img class="brand-mascot" src="/static/mascot-192.png" alt="" width="36" height="36">
+      <span class="brand-name">Oopsy5</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/" >소개</a>
+      <a href="/guide/" aria-current="page">사용 안내</a>
+      <a href="/privacy/" >개인정보 처리방침</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-menu" data-theme-menu hidden>
+  <button type="button" class="icon-btn" data-theme-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="theme-options" aria-label="화면 테마" data-tooltip="화면 테마">
+    <span class="theme-icon theme-icon-system"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="translate(-180,0)"><g><path d="M202 4.76959H182V16.5063H202V4.76959Z" stroke="currentColor" stroke-miterlimit="10"/><path d="M187.854 19.2304H196.153" stroke="currentColor" stroke-miterlimit="10"/><path d="M192.007 19.2304V16.5063" stroke="currentColor" stroke-miterlimit="10"/><path d="M188.071 11.3032C188.439 11.3032 188.737 11.0054 188.737 10.638C188.737 10.2706 188.439 9.97272 188.071 9.97272C187.704 9.97272 187.406 10.2706 187.406 10.638C187.406 11.0054 187.704 11.3032 188.071 11.3032Z" fill="currentColor"/><path d="M192.007 11.3032C192.374 11.3032 192.672 11.0054 192.672 10.638C192.672 10.2706 192.374 9.97272 192.007 9.97272C191.64 9.97272 191.342 10.2706 191.342 10.638C191.342 11.0054 191.64 11.3032 192.007 11.3032Z" fill="currentColor"/><path d="M195.936 11.3032C196.303 11.3032 196.601 11.0054 196.601 10.638C196.601 10.2706 196.303 9.97272 195.936 9.97272C195.568 9.97272 195.27 10.2706 195.27 10.638C195.27 11.0054 195.568 11.3032 195.936 11.3032Z" fill="currentColor"/></g></g></svg></span><span class="theme-icon theme-icon-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 2V5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 19V22" stroke="currentColor" stroke-miterlimit="10"/><path d="M2 12H5" stroke="currentColor" stroke-miterlimit="10"/><path d="M19 12H22" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 4.93L7.05 7.05" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 16.95L19.07 19.07" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 19.07L7.05 16.95" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-miterlimit="10"/></svg></span><span class="theme-icon theme-icon-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5A7 7 0 0 0 20.5 14.2Z" stroke="currentColor" stroke-miterlimit="10"/></svg></span>
+  </button>
+  <div class="theme-options" id="theme-options" role="menu" aria-label="화면 테마" hidden>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="system" aria-label="시스템 설정 따르기" data-tooltip="시스템 설정 따르기"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="translate(-180,0)"><g><path d="M202 4.76959H182V16.5063H202V4.76959Z" stroke="currentColor" stroke-miterlimit="10"/><path d="M187.854 19.2304H196.153" stroke="currentColor" stroke-miterlimit="10"/><path d="M192.007 19.2304V16.5063" stroke="currentColor" stroke-miterlimit="10"/><path d="M188.071 11.3032C188.439 11.3032 188.737 11.0054 188.737 10.638C188.737 10.2706 188.439 9.97272 188.071 9.97272C187.704 9.97272 187.406 10.2706 187.406 10.638C187.406 11.0054 187.704 11.3032 188.071 11.3032Z" fill="currentColor"/><path d="M192.007 11.3032C192.374 11.3032 192.672 11.0054 192.672 10.638C192.672 10.2706 192.374 9.97272 192.007 9.97272C191.64 9.97272 191.342 10.2706 191.342 10.638C191.342 11.0054 191.64 11.3032 192.007 11.3032Z" fill="currentColor"/><path d="M195.936 11.3032C196.303 11.3032 196.601 11.0054 196.601 10.638C196.601 10.2706 196.303 9.97272 195.936 9.97272C195.568 9.97272 195.27 10.2706 195.27 10.638C195.27 11.0054 195.568 11.3032 195.936 11.3032Z" fill="currentColor"/></g></g></svg></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="light" aria-label="밝게" data-tooltip="밝게"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 2V5" stroke="currentColor" stroke-miterlimit="10"/><path d="M12 19V22" stroke="currentColor" stroke-miterlimit="10"/><path d="M2 12H5" stroke="currentColor" stroke-miterlimit="10"/><path d="M19 12H22" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 4.93L7.05 7.05" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 16.95L19.07 19.07" stroke="currentColor" stroke-miterlimit="10"/><path d="M4.93 19.07L7.05 16.95" stroke="currentColor" stroke-miterlimit="10"/><path d="M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-miterlimit="10"/></svg></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-value="dark" aria-label="어둡게" data-tooltip="어둡게"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5A7 7 0 0 0 20.5 14.2Z" stroke="currentColor" stroke-miterlimit="10"/></svg></button>
+  </div>
+</div>
+      <a class="btn btn-primary btn-sm btn-install" href="/install/" >설치하기</a>
+    </div>
+  </div>
+</header>
+<main class="page-bg">
+<div class="wrap page">
+<div class="guide-layout">
+  <nav class="guide-toc" aria-label="사용 안내 목차">
+    <span class="eyebrow">목차</span>
+    <ol>
+      <li><a href="#overview">1. 한눈에 보기</a></li><li><a href="#extension">2. 브라우저 확장</a><ol><li><a href="#extension-steps">2.1 사용 순서</a></li><li><a href="#extension-status">2.2 상태 화면</a></li><li><a href="#extension-words">2.3 내 단어</a></li><li><a href="#extension-notes">2.4 알아 두면 좋은 점</a></li></ol></li><li><a href="#cli">3. AI 코딩 도구</a><ol><li><a href="#cli-steps">3.1 막혔을 때</a></li><li><a href="#cli-words">3.2 내 단어</a></li><li><a href="#cli-commands">3.3 그 밖의 명령</a></li></ol></li><li><a href="#types">4. 찾는 것과 이름표</a></li><li><a href="#contact">5. 문의</a></li>
+    </ol>
+  </nav>
+
+  <div class="guide-body">
+<span class="eyebrow">사용 안내</span>
+<h1>Oopsy5 사용 안내</h1>
+<p class="lead">AI에 보내기 전에 민감정보를 찾아 알려 주는 도구예요. 쓰는 곳에 따라 브라우저 확장과 AI 코딩 도구용 패키지 두 가지가 있어요. 설치는 <a href="/install/">설치하기</a>를 보세요.</p>
+
+<h2 class="guide-h2 section-anchor" id="overview">1. 한눈에 보기</h2>
+<div class="card">
+  <dl class="kv">
+    <dt>찾는 것</dt><dd>내 단어, 비밀키·토큰, IP 주소, 주민등록번호, 카드번호, 휴대폰 번호 (이메일·공인 IP·소스코드는 알려만 드려요)</dd>
+    <dt>쓰는 곳</dt><dd><b>브라우저 확장</b>: ChatGPT·Claude·Gemini·Meta AI · <b>AI 코딩 도구</b>: Claude Code·Codex</dd>
+    <dt>원문</dt><dd>입력한 글과 찾은 값은 이 PC 밖으로 나가지 않아요. Oopsy5는 아무 데도 보내지 않아요.</dd>
+  </dl>
+</div>
+<p class="muted small mt-16">민감정보를 찾으면 세 가지 중에서 골라요.</p>
+<div class="grid grid-3 mt-16">
+  <div class="card"><h3>가려서 보내기</h3><p class="muted small">값을 [IP_1] 같은 이름표로 바꿔 보내요. 같은 값은 같은 이름표를 받아요.</p></div>
+  <div class="card"><h3>수정하기</h3><p class="muted small">보내지 않고 입력창으로 돌아가 직접 고쳐요.</p></div>
+  <div class="card"><h3>그대로 보내기</h3><p class="muted small">괜찮은 값이라면 원문 그대로 보내요. 따로 기록하지 않아요.</p></div>
+</div>
+
+<h2 class="guide-h2 section-anchor" id="extension">2. 브라우저 확장</h2>
+<h3 class="guide-h3 section-anchor" id="extension-steps">2.1 사용 순서</h3>
+<ol class="steps">
+  <li>지원하는 AI 사이트에서 평소처럼 입력해요. 민감정보로 보이는 곳에 <b>밑줄</b>이 생겨요.</li>
+  <li>보내기(Enter나 보내기 단추)를 누르면 <b>확인창</b>이 떠요. 바뀔 글을 미리 보여 줘요.</li>
+  <li><b>가려서 보내기</b>를 누르면 이름표로 바꿔 보내요. 알려만 주는 것만 있으면 <b>확인했어요, 보내기</b>가 나와요.</li>
+  <li>답변에 이름표가 나오면 화면에서 <b>원래 표기로 되돌려</b> 보여 줘요. 화면 구석 버튼으로 이름표 보기와 바꿀 수 있어요.</li>
+  <li>입력창에 <b>붙여넣을 때</b>도 같은 방법으로 먼저 확인해요.</li>
+</ol>
+
+<h3 class="guide-h3 section-anchor" id="extension-status">2.2 상태 화면</h3>
+<p class="muted small">도구 모음의 Oopsy5 아이콘을 누르면 상태 화면이 열려요. 아이콘이 없으면 주소창 오른쪽 확장(퍼즐 모양) 단추에서 Oopsy5를 눌러요.</p>
+<ul class="steps">
+  <li><b>열린 탭</b>: AI 사이트 탭마다 보호 중인지 보여 줘요. "보호 중"이 아니면 탭을 새로 고침해 보세요.</li>
+  <li><b>이 PC의 통계</b>: 최근 30일 동안 찾은 민감정보 건수와 처리(가려서 보냄·그대로 보냄 등), 유형, 사이트를 보여 줘요. 이 브라우저에만 남고 90일이 지나면 지워요.</li>
+  <li><b>내 단어</b>: 아래 2.3을 보세요.</li>
+</ul>
+
+<h3 class="guide-h3 section-anchor" id="extension-words">2.3 내 단어</h3>
+<p class="muted small">회사명, 거래처 이름, 프로젝트 코드명처럼 <b>나만 아는 단어</b>를 넣어 두면 찾아서 <span class="label-tag">[내단어_1]</span>처럼 가려요.
+상태 화면의 "내 단어"에서 넣고 지워요. 대소문자·띄어쓰기·(주)·Inc. 같은 표기가 달라도 같은 단어로 찾아요.</p>
+<ul class="steps">
+  <li>두 글자 이상, 최대 200개까지 넣을 수 있어요.</li>
+  <li>이 브라우저에만 저장돼요. 다른 브라우저나 AI 코딩 도구와는 따로예요.</li>
+  <li>이미 열어 둔 탭은 <b>새로 고치면</b> 반영돼요.</li>
+</ul>
+
+<h3 class="guide-h3 section-anchor" id="extension-notes">2.4 알아 두면 좋은 점</h3>
+<ul class="steps">
+  <li>답변 복원은 <b>화면에서만</b> 해요. 답변의 복사 버튼으로 복사하면 이름표 그대로예요.</li>
+  <li>이름표 대응표는 브라우저를 닫으면 사라져요. 브라우저를 다시 열거나 예전 대화를 열면 이름표로 보여요.</li>
+  <li>붙여넣은 그림, 끌어 놓은 파일, 파일 올리기는 검사하지 않아요. <a href="/#limits">못하는 것</a>을 참고하세요.</li>
+</ul>
+
+<h2 class="guide-h2 section-anchor" id="cli">3. AI 코딩 도구 <span class="muted small">Claude Code·Codex</span></h2>
+<h3 class="guide-h3 section-anchor" id="cli-steps">3.1 막혔을 때</h3>
+<p class="muted small">가려야 할 것이 있으면 프롬프트를 보내지 않고, 찾은 것과 <b>가린 프롬프트</b>를 보여 줘요. 알려만 주는 것만 있으면 그대로 보내고 알려 줘요.</p>
+<ul class="steps">
+  <li><b>가려서 보내려면</b>: 보여 준 가린 프롬프트를 복사해 다시 보내세요.</li>
+  <li><b>그대로 보내려면</b>: 원래 프롬프트 맨 앞에 <code>[oopsy5-allow]</code>를 붙여 다시 보내세요. 따로 기록하지 않아요.</li>
+</ul>
+<div class="command-box"><pre class="command" id="cmd-allow-example">[oopsy5-allow] DB_PASSWORD=hunter2024 설정이 왜 안 먹히는지 봐 줘</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-allow-example" hidden>복사</button></div>
+<p class="muted small mt-16">검사 중에 오류가 나면 막지 않고 보내요(작업이 멈추지 않게). 그럴 때는 <code>oopsy5 doctor</code>로 확인해 보세요.</p>
+
+<h3 class="guide-h3 section-anchor" id="cli-words">3.2 내 단어</h3>
+<p class="muted small">브라우저 확장과 같은 기능이에요. 홈 폴더의 <code>.oopsy5/words.json</code>에만 저장되고, 다음 프롬프트부터 반영돼요.</p>
+<div class="command-box"><pre class="command" id="cmd-words">oopsy5 words add &quot;가나다전자&quot;
+oopsy5 words
+oopsy5 words remove &quot;가나다전자&quot;</pre><button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="cmd-words" hidden>복사</button></div>
+
+<h3 class="guide-h3 section-anchor" id="cli-commands">3.3 그 밖의 명령</h3>
+<div class="md-table"><table>
+  <thead><tr><th>명령</th><th>하는 일</th></tr></thead>
+  <tbody>
+    <tr><td><code>oopsy5 doctor</code></td><td>설치 상태 점검 (훅 등록·실행, 탐지 엔진, 내 단어)</td></tr>
+    <tr><td><code>oopsy5 stats</code></td><td>이 PC의 통계 (최근 30일). PC 계정마다 따로 세요</td></tr>
+    <tr><td><code>oopsy5 scan 파일.txt</code></td><td>파일이나 표준 입력을 검사 (<code>--format json</code>)</td></tr>
+    <tr><td><code>oopsy5 uninstall claude-code</code></td><td>훅 해제 (<code>codex</code>도 같음)</td></tr>
+    <tr><td><code>oopsy5 help</code></td><td>명령 목록</td></tr>
+  </tbody>
+</table></div>
+
+<h2 class="guide-h2 section-anchor" id="types">4. 찾는 것과 이름표</h2>
+<p class="muted small">같은 값은 같은 이름표를 받아요. 예를 들어 같은 IP가 두 번 나오면 둘 다 <span class="label-tag">[IP_1]</span>이에요.</p>
+<div class="md-table"><table>
+  <thead><tr><th>유형</th><th>처리</th><th>이름표</th></tr></thead>
+  <tbody><tr><td>내 단어</td><td>가려요</td><td><span class="label-tag">[내단어_1]</span></td></tr><tr><td>비밀키·토큰·비밀번호</td><td>가려요</td><td><span class="label-tag">[비밀키_1]</span></td></tr><tr><td>사설 IP 주소</td><td>가려요</td><td><span class="label-tag">[IP_1]</span></td></tr><tr><td>주민등록번호</td><td>가려요</td><td><span class="label-tag">[주민번호_1]</span></td></tr><tr><td>카드번호</td><td>가려요</td><td><span class="label-tag">[카드번호_1]</span></td></tr><tr><td>휴대폰 번호</td><td>가려요</td><td><span class="label-tag">[휴대폰_1]</span></td></tr><tr><td>공인 IP 주소</td><td>알려만 줘요</td><td>—</td></tr><tr><td>이메일</td><td>알려만 줘요</td><td>—</td></tr><tr><td>소스코드</td><td>알려만 줘요</td><td>—</td></tr></tbody>
+</table></div>
+
+<h2 class="guide-h2 section-anchor" id="contact">5. 문의</h2>
+<p class="muted small">안 되는 것, 잘못 찾는 것, 바라는 기능은 <a href="https://github.com/oopsy5/oopsy5.github.io/issues" rel="noopener">GitHub 이슈</a>에 남겨 주세요 (GitHub 계정이 필요해요).
+<b>공개 게시판이라 누구나 볼 수 있어요.</b> 실제 비밀키·개인정보·회사 정보는 적지 말고, 가짜 값으로 바꿔서 알려 주세요.</p>
+  </div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-text">Oopsy5 — AI 프롬프트 민감정보 검사기 · 버전 0.2.0</span>
+    <span class="footer-note footer-links"><a href="/privacy/">개인정보 처리방침</a><a href="https://github.com/oopsy5/oopsy5.github.io/issues" rel="noopener">문의</a></span>
+  </div>
+</footer>
+</body>
+</html>
