@@ -33,7 +33,8 @@
   apply(stored());
 
   // 설치하기 탭: 화면을 그리기 전에 고를 탭을 정해 깜빡이지 않게 한다 (CSS가 data-install-tab을 보고 다른 탭을 숨김)
-  if (location.pathname === '/install') root.setAttribute('data-install-tab', location.hash === '#cli' ? 'cli' : 'browser');
+  // 포털은 /install, 공개 웹 페이지는 /install/ (GitHub Pages 폴더 주소)
+  if (/^\/install\/?(?:index\.html)?$/.test(location.pathname)) root.setAttribute('data-install-tab', location.hash === '#cli' ? 'cli' : 'browser');
 
   // ── 툴팁 ─────────────────────────────────────────────
   var tip = null;
