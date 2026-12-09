@@ -150,6 +150,14 @@ img, svg { flex-shrink: 0; }
 .icon-btn:focus-visible { outline: 3px solid var(--primary-tint); outline-offset: 1px; }
 .icon-btn .icon { display: block; }
 
+/* 소개 영상 팝업 (머리글 아이콘·소개 화면 링크). 열려 있는 동안 뒤 화면은 스크롤하지 않는다 */
+.video-dialog { width: min(960px, calc(100vw - 32px), calc((100vh - 120px) * 16 / 9)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); overflow: hidden; }
+.video-dialog::backdrop { background: rgba(6, 20, 51, .72); }
+.video-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 16px; border-bottom: 1px solid var(--line); }
+.video-dialog-title { margin: 0; font-weight: 600; font-size: 15px; }
+.video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+html:has(.video-dialog[open]) { overflow: hidden; }
+
 /* 테마 메뉴 */
 .theme-menu { position: relative; }
 .theme-menu[hidden], .theme-options[hidden] { display: none; }
@@ -567,6 +575,9 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .hero h1 { font-size: 48px; line-height: 60px; }
 .hero h1 .hl { color: var(--primary); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 18px; }
+/* 소개 영상 보기: 버튼 옆 글자 링크 ("설치하기"가 가장 눈에 띄게 버튼이 아닌 링크로) */
+.hero-video-link { display: inline-flex; align-items: center; height: 52px; padding: 0 6px; font-weight: 600; font-size: 16px; text-decoration: none; }
+.hero-video-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 0; list-style: none; color: var(--text-soft); font-size: 14px; }
 .checks li + li::before { content: '·'; margin-right: 16px; color: var(--text-faint); }
 @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; line-height: 46px; } }

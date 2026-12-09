@@ -9,6 +9,8 @@
 // - 접힌 칸 열기: 주소의 #이 <details> 안을 가리키면 펼친다.
 // - 로그인 뒤 돌아갈 곳: 주소의 #(예: 설치하기 #cli)을 로그인·비밀번호 화면의 next에 붙여 넘긴다.
 // - 이용 안내 영상: 장면 카드의 [data-seek] 버튼이 영상을 그 장면으로 옮겨 틀고, 영상이 도는 동안 지금 장면 카드를 표시한다.
+// - 소개 영상: [data-intro-open](머리글 아이콘·소개 화면 링크)을 누르면 팝업을 열고 처음부터 튼다. 닫기 버튼·Esc·바깥을 누르면 닫고 멈춘다.
+//   스크립트가 없으면 링크가 영상 파일을 그대로 연다.
 // 스크립트가 없어도 화면은 그대로 쓸 수 있다 (테마 버튼·복사 버튼만 숨겨짐, 아이콘 버튼 이름은 aria-label로 전달).
 (function () {
   'use strict';
@@ -77,6 +79,9 @@
 
   function showTip(target, text) {
     ensureTip();
+    // 팝업(<dialog>)은 맨 위 층에 그려지므로 그 안의 대상이면 말풍선도 팝업 안에 둔다
+    var host = target.closest('dialog[open]') || document.body;
+    if (tip.parentNode !== host) host.appendChild(tip);
     clearTimeout(hideTimer);
     tipTarget = target;
     tipText.textContent = text || target.getAttribute('data-tooltip') || '';
@@ -193,6 +198,7 @@
     });
 
     setupGuideVideos();
+    setupIntroVideo();
     setupInstallTabs();
     keepHashAfterLogin();
     openHashTarget();
@@ -334,6 +340,34 @@
         if (last) last.removeAttribute('aria-current');
         last = null;
       });
+    });
+  }
+
+  /** 소개 영상 팝업 */
+  function setupIntroVideo() {
+    var dialog = document.getElementById('intro-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return; // 팝업을 못 쓰는 브라우저는 링크로 영상 파일을 연다
+    var video = dialog.querySelector('video');
+    document.querySelectorAll('[data-intro-open]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        hideTip();
+        if (!dialog.open) dialog.showModal();
+        video.currentTime = 0;
+        var played = video.play();
+        if (played && played.catch) played.catch(function () {}); // 재생이 막히면 재생 버튼으로 직접
+      });
+    });
+    dialog.querySelector('[data-dialog-close]').addEventListener('click', function () {
+      dialog.close();
+    });
+    // 바깥(어두운 곳)을 누르면 닫는다. 팝업 안을 누르면 대상이 안쪽 요소라 닫히지 않는다
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      hideTip();
+      video.pause();
     });
   }
 
